@@ -9,12 +9,20 @@
 </style>
 
 <div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    {# <h1>Hello {{ controller_name }}! ✅</h1>
 
     This friendly message is coming from:
     <ul>
         <li>Your controller at <code>/home/kurt_/web prog sub/symfonysecurity/src/Controller/DashboardController.php</code></li>
         <li>Your template at <code>/home/kurt_/web prog sub/symfonysecurity/templates/dashboard/index.html.twig</code></li>
-    </ul>
+    </ul> #}
+
+    <h1>Dashboard</h1>
+
+    {% if is_granted('ROLE_ADMIN') %}
+        <p>You are logged in as Admin. You have full access.</p>
+    {% elseif is_granted('ROLE_USER') %}
+        <p>You are logged in as Regular User. Limited access granted.</p>
+    {% endif %}
 </div>
 {% endblock %}
